@@ -1,0 +1,42 @@
+Blumgi Castle — Game Info (English)
+==================================
+
+Title:
+Blumgi Castle — Clay Siege Puzzle
+
+Category:
+Casual (Puzzle · Physics · Arcade · Siege · 3D · Single-player · Browser · Free)
+
+TAGS:
+Casual, Puzzle, Physics, Arcade, Siege, Castle, Projectile, Aim and Shoot, Chain Reaction, 3D, Single-player, Level-Based, Browser Game, HTML5, Free-to-Play, No Download, Desktop and Mobile, Keyboard Controls, Touch Controls
+
+Short Description:
+Blumgi Castle is a physics-based siege puzzle where one well-placed shot brings down an entire fortress. Each level is a hand-built structure of clay bricks, pillars and platforms over deep water, with little goblins perched on top. Aim, charge and throw bombs along a parabolic arc. Find the load-bearing block, cut the support, and let gravity fold the castle into the sea. One hundred forty-four levels, seven unlockable weapons, up to three stars per clear. Free in your browser.
+
+How to Play:
+The launcher sits at the lower left. The castle sits across the water. You get a small number of shots, so blasting blindly is never enough.
+
+Aim. Left and right arrow keys, or the on-screen aim buttons, set the throwing angle from 8 to 82 degrees. Aim speed is 62 degrees per second.
+
+Charge. Hold Space or the fire button to charge power. The power range runs from 520 to 1180, and the charge speed is 520 per second. Base power starts at 62 percent. Max charge takes one second. Release to launch the bomb along a parabolic arc.
+
+The physics is light Box2D-style. Gravity pulls at 1050 pixels per second squared on both the projectile and the collapsing bricks. The projectile radius is 15. Shot cooldown is 0.42 seconds. After you run out of ammo, the game waits 1.7 seconds for the collapse to settle before judging the result.
+
+The rule is simple: break supports, not goblins. Shoot the pillar low in a tower and everything stacked above it drops. Every goblin that hits the water counts toward the clear.
+
+Seven weapons:
+- Bomb — radius 96, impulse 430, baseline.
+- Magnet — radius 92, impulse 380.
+- Lazer — radius 74, impulse 300, high damage.
+- Saw — radius 68, impulse 340, highest damage.
+- TNT — radius 148, impulse 640, biggest blast.
+- Multi — radius 72, impulse 360, split shot.
+- Portal — radius 104, impulse 470.
+
+Star ratings: clear all goblins to finish. Two stars when you have at least 50 percent of your ammo left. Three stars when you have at least 72 percent left.
+
+One hundred forty-four levels across three modes: 104 campaign sieges, 15 arena duels, 25 pro puzzles. Three painted skies — dawn, noon, dusk.
+
+Coins: 3 per goblin, 5 per star. Starting lives: 3. A skin costs 30 coins.
+
+Free, no install, no account. Aim. Charge. Cut the pillar.

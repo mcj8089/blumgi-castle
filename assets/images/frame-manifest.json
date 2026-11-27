@@ -1,0 +1,44 @@
+{
+  "dir": "assets/images/frames/",
+  "ext": "webp",
+  "canvas": 512,
+  "baseline": 20,
+  "note": "Blumgi Castle 同款玩法（原创美术）。帧清单是产图 / 运行时 / 校验三方唯一事实来源。逐帧单图生产，1 帧 = 1 张，禁止网格 sprite sheet；所有动画 >=5 帧。原作的 7 类武器、砖块材质、调色板变体由代码绘制与 setTint 实现，不额外生图。",
+  "characters": {
+    "hero": {
+      "desc": "玩家投弹手：圆头小个子，深色身体 + 亮色围巾，粗描边、白高光；脚底对齐 baseline",
+      "actions": {
+        "idle": { "frames": 5, "type": "loop", "desc": "待机呼吸，重心轻微起伏" },
+        "throw": { "frames": 6, "type": "once", "desc": "蓄力后甩臂投出炸弹，重心前压再回收" },
+        "cheer": { "frames": 5, "type": "once", "desc": "过关举双手庆祝" }
+      }
+    },
+    "enemy": {
+      "desc": "城堡上的小怪：圆胖、单色 + 大眼睛 + 小角，粗描边；与 hero 同一套光位",
+      "actions": {
+        "idle": { "frames": 5, "type": "loop", "desc": "站立张望，眨眼" },
+        "fall": { "frames": 5, "type": "once", "desc": "失去支撑后惊慌下坠，手脚张开" }
+      }
+    },
+    "bomb": {
+      "desc": "圆炸弹：深色球体 + 引信火花，粗描边白高光；武器皮肤靠 tint 区分",
+      "actions": {
+        "spin": { "frames": 5, "type": "loop", "desc": "飞行中自旋 + 引信火苗闪动" }
+      }
+    }
+  },
+  "fx": {
+    "explosion": { "frames": 6, "desc": "爆炸：核心闪白 -> 橘黄火球 -> 烟环扩散 -> 消散" },
+    "splash": { "frames": 5, "desc": "落水：水花柱升起 -> 环形波纹 -> 消散" },
+    "confetti": { "frames": 5, "desc": "过关彩带爆散" }
+  },
+  "ui": {
+    "components": ["ammo-flames", "weapon-slots", "top-tools", "aim-arrows", "fire-button", "level-banner", "clear-panel", "fail-panel", "tutorial-hint"],
+    "states": ["default", "hover", "pressed", "disabled"],
+    "note": "UI 零生图，全部 CSS 材质层；四态由颜色 / 形变 / 内高光 / 局部光影表达"
+  },
+  "scenes": {
+    "backgrounds": 3,
+    "note": "天空渐变 + 云 + 太阳 + 海面 + 远景城堡剪影，程序化绘制为主，3 张生图作配色/纹理层；禁止纯色背景"
+  }
+}

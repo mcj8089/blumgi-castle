@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>Blumgi Castle | pipygames.com</title>
+<meta name="description" content="Aim, charge and throw bombs to topple clay castles and splash every goblin into the sea. 144 hand-built siege puzzles." />
+<meta name="theme-color" content="#f3d9b1" />
+<link rel="icon" href="data:," />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="pipygames.com" />
+<meta property="og:title" content="Blumgi Castle — Clay Siege Puzzle" />
+<meta property="og:description" content="Charge a throw, break the supports, bring the whole castle down. 144 siege levels." />
+<meta property="og:url" content="https://pipygames.com/games/blumgi-castle/" />
+<meta property="og:image" content="https://pipygames.com/games/blumgi-castle/poster.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="800" />
+<meta property="og:image:height" content="450" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Blumgi Castle — Clay Siege Puzzle" />
+<meta name="twitter:description" content="Charge a throw, break the supports, bring the whole castle down." />
+<meta name="twitter:image" content="https://pipygames.com/games/blumgi-castle/poster.jpg" />
+
+<link rel="stylesheet" href="styles.css" />
+
+<!-- 广告 SDK：唯一合法形态是这条线上外链，必须排在 ES Module 入口之前。
+     defer 不挡解析；加载失败时 src/core/ads.js 自动降级为不发奖励。 -->
+<script src="https://pipygames.com/sdk/pipysdk.min.js" data-app-id="blumgi-castle" defer></script>
+
+<script type="importmap">
+{
+  "imports": {
+    "config/": "./config/",
+    "core/": "./src/core/",
+    "art/": "./src/art/",
+    "game/": "./src/game/",
+    "ui/": "./src/ui/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="backdrop" class="backdrop" aria-hidden="true"></div>
+<div id="game-root" class="game-root"></div>
+
+<div id="stage" class="stage">
+  <div id="ui-root" class="ui-root">
+
+    <!-- ===== HUD ===== -->
+    <div class="hud" id="hud" hidden>
+      <div class="hud__left">
+        <div class="chip chip--level"><span class="chip__label" data-i18n="hud.level">Level</span><span class="chip__value" id="hud-level">1</span></div>
+        <div class="ammo" id="hud-ammo" aria-live="polite" aria-label="Shots left"></div>
+        <div class="chip chip--targets"><span class="chip__label" data-i18n="hud.enemies">Targets</span><span class="chip__value" id="hud-enemies">0</span></div>
+      </div>
+      <div class="hud__right">
+        <div class="chip"><span class="chip__label" data-i18n="hud.score">Score</span><span class="chip__value" id="hud-score" aria-live="polite">0</span></div>
+        <div class="chip chip--coins"><span class="chip__label" data-i18n="hud.coins">Coins</span><span class="chip__value" id="hud-coins" aria-live="polite">0</span></div>
+        <button class="btn btn--icon" id="btn-assist" type="button" data-state="ready" aria-label="Assist">
+          <span class="btn__icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4.5 13.5H10l-1 8.5L19 10h-5.4L15 2z"/></svg></span>
+          <span class="assist__badge" id="assist-badge">3</span>
+        </button>
+        <button class="btn btn--icon" id="btn-restart" type="button" aria-label="Restart">
+          <span class="btn__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></span>
+        </button>
+        <button class="btn btn--icon" id="btn-sound" type="button" aria-label="Sound">
+          <span class="btn__icon ico-on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M19 6a8 8 0 0 1 0 12"/></svg></span>
+          <span class="btn__icon ico-off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m17 9 4 6"/><path d="m21 9-4 6"/></svg></span>
+        </button>
+        <button class="btn btn--icon" id="btn-pause" type="button" aria-label="Pause">
+          <span class="btn__icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="4" height="14" rx="1.4"/><rect x="14" y="5" width="4" height="14" rx="1.4"/></svg></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="banner" id="banner"></div>
+
+    <!-- ===== 新手引导 ===== -->
+    <div class="keybar" id="keybar">
+      <span class="keybar__item"><span class="keycap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span><span class="keycap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><span id="keybar-move">Aim</span></span>
+      <span class="keybar__sep"></span>
+      <span class="keybar__item"><span class="keycap keycap--wide">SPACE</span><span id="keybar-pause">Charge</span></span>
+    </div>
+
+    <div class="hint" id="hint">
+      <span class="hint__hand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V6a2 2 0 1 1 4 0v5"/><path d="M13 11V5a2 2 0 1 1 4 0v6"/><path d="M17 11V7a2 2 0 1 1 4 0v8a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6v-3a2 2 0 1 1 4 0"/></svg></span>
+      <span class="hint__text" id="hint-text">Aim</span>
+    </div>
+
+    <!-- ===== 触屏 / 鼠标共用控件：瞄准键 + 武器栏 + 发射键 ===== -->
+    <div class="touch-controls" id="touch">
+      <div class="pad">
+        <button class="pad__btn" id="pad-left" type="button" aria-label="Aim lower">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button class="pad__btn" id="pad-right" type="button" aria-label="Aim higher">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="weaponbar" id="weaponbar" role="group" aria-label="Weapons"></div>
+      <button class="fire" id="btn-fire" type="button" aria-label="Fire">
+        <span class="fire__ring"></span>
+        <span class="fire__label" data-i18n="btn.fire">FIRE</span>
+        <span class="charge"><em id="charge-fill"></em></span>
+      </button>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <!-- ===== 首页：原作三模式卡 ===== -->
+    <div class="overlay is-open" id="ov-menu">
+      <div class="panel panel--menu">
+        <div class="menu__brand">pipygames<span>.com</span></div>
+        <h1 class="panel__title" id="menu-title">Blumgi Castle</h1>
+        <p class="panel__desc" data-i18n="menu.tagline">Aim. Throw. Bring the whole castle down.</p>
+        <div class="modes">
+          <button class="mode is-active" id="mode-campaign" type="button">
+            <span class="mode__badge">01</span>
+            <span class="mode__name" data-i18n="menu.campaign">Campaign</span>
+            <span class="mode__desc" data-i18n="menu.campaignDesc">104 hand-built sieges</span>
+          </button>
+          <button class="mode" id="mode-arena" type="button">
+            <span class="mode__badge">02</span>
+            <span class="mode__name" data-i18n="menu.arena">Arena</span>
+            <span class="mode__desc" data-i18n="menu.arenaDesc">15 endless duels</span>
+          </button>
+          <button class="mode" id="mode-pro" type="button">
+            <span class="mode__badge">03</span>
+            <span class="mode__name" data-i18n="menu.pro">Pro Levels</span>
+            <span class="mode__desc" data-i18n="menu.proDesc">25 expert puzzles</span>
+          </button>
+        </div>
+        <div class="menu__foot">
+          <span class="coinbox"><span data-i18n="menu.coins">Coins</span><b id="menu-coins">0</b></span>
+          <button class="btn btn--ghost" id="btn-skin" type="button" data-i18n="menu.skin">Unlock helmet skin · 30</button>
+          <button class="btn" id="btn-play" type="button" data-i18n="btn.start">Start</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 暂停 ===== -->
+    <div class="overlay" id="ov-pause">
+      <div class="panel">
+        <h2 class="panel__title" data-i18n="pause.title">Paused</h2>
+        <div class="btn-row">
+          <button class="btn" id="btn-resume" type="button" data-i18n="btn.resume">Resume</button>
+          <button class="btn btn--ghost" id="btn-pause-home" type="button" data-i18n="btn.home">Home</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 弹药告急：广告补弹 / 掉命装填 ===== -->
+    <div class="overlay" id="ov-reload">
+      <div class="panel">
+        <h2 class="panel__title" data-i18n="reload.title">Out of ammo!</h2>
+        <p class="panel__desc" data-i18n="reload.desc">A short ad reloads your clip instantly — 2 reloads left this run.</p>
+        <div class="panel__ad">
+          <button class="btn btn--ad" id="btn-reload-ad" type="button">Watch ad · reload 6 shots</button>
+          <button class="btn btn--ghost" id="btn-reload-skip" type="button">Skip · trade a life for 4 shots</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 失败 ===== -->
+    <div class="overlay" id="ov-over">
+      <div class="panel">
+        <h2 class="panel__title" data-i18n="over.title">Out of shots</h2>
+        <p class="panel__desc" data-i18n="over.reviveHint">One more try with a short ad</p>
+        <div class="panel__stats">
+          <div class="stat"><span class="stat__label" data-i18n="hud.score">Score</span><span class="stat__value" id="over-score">0</span></div>
+          <div class="stat"><span class="stat__label" data-i18n="hud.best">Best</span><span class="stat__value" id="over-best">0</span></div>
+          <div class="stat"><span class="stat__label" data-i18n="hud.coins">Coins</span><span class="stat__value" id="over-coins">0</span></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="btn-retry" type="button" data-i18n="btn.retry">Retry</button>
+          <button class="btn btn--ghost" id="btn-home" type="button" data-i18n="btn.home">Home</button>
+        </div>
+        <div class="panel__ad">
+          <button class="btn btn--ad" id="btn-revive" type="button" data-i18n="btn.revive">Watch ad to revive</button>
+          <button class="btn btn--accent" id="btn-double" type="button" data-i18n="btn.double">Watch ad · x2 coins</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 过关：三星 ===== -->
+    <div class="overlay" id="ov-clear">
+      <div class="panel panel--clear">
+        <h2 class="panel__title" data-i18n="clear.title">Siege complete</h2>
+        <div class="stars" id="clear-stars" aria-live="polite">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <div class="panel__stats">
+          <div class="stat"><span class="stat__label" data-i18n="hud.score">Score</span><span class="stat__value" id="clear-score">0</span></div>
+          <div class="stat"><span class="stat__label" data-i18n="clear.shots">Shots left</span><span class="stat__value" id="clear-shots">0</span></div>
+          <div class="stat"><span class="stat__label" data-i18n="hud.coins">Coins</span><span class="stat__value" id="clear-coins">0</span></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="btn-next" type="button" data-i18n="btn.next">Next level</button>
+          <button class="btn btn--ghost" id="btn-clear-home" type="button" data-i18n="btn.home">Home</button>
+        </div>
+        <div class="panel__ad">
+          <button class="btn btn--accent" id="btn-clear-double" type="button" data-i18n="btn.double">Watch ad · x2 coins</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 开屏：pipygames.com + 黏土炮弹加载动画 + 真实百分比 ===== -->
+<div id="boot" class="boot" role="status" aria-live="polite">
+  <div class="boot__card">
+    <div class="boot__brand">pipygames<span>.com</span></div>
+    <div class="boot__orb" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="boot__bar"><em id="boot-fill"></em></div>
+    <div class="boot__row">
+      <span class="boot__pct"><b id="boot-pct">0</b>%</span>
+      <span class="boot__tip" id="boot-tip" data-i18n="boot.tip">Building the castle…</span>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
